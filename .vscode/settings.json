@@ -1,0 +1,15 @@
+{
+  "chat.disableAIFeatures": true,
+  "[csharp]": {
+    "editor.inlineSuggest.enabled": false,
+    "editor.quickSuggestions": {
+      "other": "off",
+      "comments": "off",
+      "strings": "off"
+    },
+    "editor.suggestOnTriggerCharacters": false,
+    "editor.snippetSuggestions": "none",
+    "editor.tabCompletion": "off",
+    "editor.acceptSuggestionOnEnter": "off"
+  }
+}
