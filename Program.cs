@@ -131,5 +131,168 @@ class Program
         {
             Console.WriteLine($"{PlayerName1}이(가) 쓰러졌습니다!");
         }
+        
+        {
+
+    Random random = new Random();
+
+    int weaponLevel = 0;
+    int attack = 10;
+    int protection = 1;
+
+    bool weaponDestroyed = false;
+
+    while (true)
+    {
+        Console.WriteLine("\n===== 장비 강화소 =====");
+
+        Console.WriteLine($"장비 강화: +{weaponLevel}");
+        Console.WriteLine($"공격력: {attack}");
+        Console.WriteLine($"보호권: {protection}개");
+
+        if (weaponDestroyed)
+        {
+            Console.WriteLine("장비가 파괴되었습니다.");
+            break;
+        }
+
+        Console.WriteLine("1. 강화하기");
+        Console.WriteLine("2. 보호권 구매하기");
+        Console.WriteLine("3. 종료하기");
+
+        Console.Write("선택: ");
+        string? choice = Console.ReadLine();
+
+        if (choice == "1")
+        {
+            if (weaponLevel >= 10)
+            {
+                Console.WriteLine("최대 강화 단계입니다.");
+                continue;
+            }
+
+            int successRate = 0;
+
+            if (weaponLevel == 0)
+                successRate = 100;
+            else if (weaponLevel == 1)
+                successRate = 80;
+            else if (weaponLevel == 2)
+                successRate = 60;
+            else if (weaponLevel == 3)
+                successRate = 50;
+            else if (weaponLevel == 4)
+                successRate = 45;
+            else if (weaponLevel == 5)
+                successRate = 40;
+            else if (weaponLevel == 6)
+                successRate = 35;
+            else if (weaponLevel == 7)
+                successRate = 30;
+            else if (weaponLevel == 8)
+                successRate = 20;
+            else if (weaponLevel == 9)
+                successRate = 10;
+
+            int randomNumber = random.Next(1, 101);
+
+            Console.WriteLine($"성공 확률: {successRate}%");
+
+            if (randomNumber <= successRate)
+            {
+                weaponLevel++;
+                attack += 10;
+
+                 System.Threading.Thread.Sleep(500);
+                 Console.WriteLine(".");
+
+                 System.Threading.Thread.Sleep(500);
+                 Console.WriteLine("..");
+
+                 System.Threading.Thread.Sleep(500);
+                 Console.WriteLine("...");
+
+                 System.Threading.Thread.Sleep(500);
+                Console.WriteLine("강화 성공!");
+
+            }
+            else
+            {
+                 System.Threading.Thread.Sleep(500);
+                 Console.WriteLine(".");
+
+                 System.Threading.Thread.Sleep(500);
+                 Console.WriteLine("..");
+
+                 System.Threading.Thread.Sleep(500);
+                 Console.WriteLine("...");
+
+                System.Threading.Thread.Sleep(500);
+                Console.WriteLine("강화 실패...");
+
+                if (protection > 0)
+                {
+                    Console.WriteLine("보호권을 사용했습니다.");
+                    protection--;
+
+                    Console.WriteLine("장비가 보호되었습니다.");
+                }
+                else if (weaponLevel >= 5)
+                {
+                    int destroyNumber = random.Next(1, 101);
+
+                    if (destroyNumber <= 20)
+                    {
+                        weaponDestroyed = true;
+                        Console.WriteLine("장비가 파괴되었습니다.");
+                    }
+                    else
+                    {
+                        Console.WriteLine("파괴를 피했습니다!");
+
+                        weaponLevel--;
+                        attack -= 10;
+                    }
+                }
+                else if (weaponLevel >= 3)
+                {
+                    weaponLevel--;
+                    attack -= 10;
+
+                    Console.WriteLine("강화 단계가 1 하락했습니다.");
+                }
+                else
+                {
+                    Console.WriteLine("강화 단계가 유지됩니다.");
+                }
+            }
+        }
+        else if (choice == "2")
+        {
+            protection++;
+
+            Console.WriteLine("보호권 1개를 획득했습니다.");
+        }
+        else if (choice == "3")
+        {
+            Console.WriteLine("게임을 종료합니다.");
+            break;
+        }
+        else
+        {
+            Console.WriteLine("잘못된 선택입니다.");
+        }
+    }
+
+    if (weaponDestroyed)
+    {
+        Console.WriteLine("최종 결과: 무기 파괴");
+    }
+    else
+    {
+        Console.WriteLine($"최종 강화 단계: +{weaponLevel}");
+        Console.WriteLine($"최종 공격력: {attack}");
+    }
+}
     }
 }
